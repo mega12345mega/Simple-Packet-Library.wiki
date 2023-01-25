@@ -15,6 +15,22 @@ client.sendPacket(new NamePacket("Fred"), (response, conn, wait) -> {
 });
 ```
 
+# TypedPacketListener
+
+Use the `TypedPacketListener` to handle specific packet types.
+
+Example:
+```
+client.addPacketListener(new TypedPacketListener()
+        .when(NamePacket.class, (namePacket, conn, wait) -> {
+            System.out.println("Renamed to: " + namePacket.getName());
+        })
+        .when(DisconnectPacket.class, (disconnectPacket, conn, wait) -> {
+            System.out.println("Disconnected due to: " + disconnetPacket.getReason());
+            conn.close();
+        }));
+```
+
 # Connection listeners
 
 Connection listeners are called on the server when a client connects. It takes in the `ServerConnection` and `WaitState`. Even before the listeners have completed, `Server#getConnections()` will include the connection, and `Server#sendPacket` will send packets to it.
